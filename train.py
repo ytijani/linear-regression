@@ -5,8 +5,7 @@ from constants import (
     INITIAL_THETA1,
     LEARNING_RATE,
     MAX_ITERATIONS,
-    MILEAGE_KEY,
-    PRICE_KEY,
+    CONVERGENCE_THRESHOLD,
 )
 from utils import estimate_price, fit_z_score, read_data
 
@@ -105,6 +104,7 @@ def train_model(
 
     theta0 = initial_theta0
     theta1 = initial_theta1
+    previous_mse = get_mean_squared_error(mileages, prices, theta0, theta1)
 
     for _ in range(iterations):
         bias_gradient = gradient_bias(theta0, theta1, mileages, prices)
@@ -112,6 +112,12 @@ def train_model(
 
         theta0 -= learning_rate * bias_gradient
         theta1 -= learning_rate * slope_gradient
+
+        current_mse = get_mean_squared_error(mileages, prices, theta0, theta1)
+        if abs(current_mse - previous_mse) < CONVERGENCE_THRESHOLD:
+            break
+        previous_mse = current_mse
+
 
     return theta0, theta1
 

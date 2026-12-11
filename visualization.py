@@ -66,7 +66,9 @@ def plot_data(save_path="regression.png"):
     )
 
     plt.style.use("seaborn-v0_8-whitegrid")
-    fig, (ax_original, ax_scaled) = plt.subplots(1, 2, figsize=(14, 6))
+    fig, (ax_original, ax_scaled, ax_comparison) = plt.subplots(
+        1, 3, figsize=(21, 6)
+    )
 
     plot_regression(
         ax_original, mileages, prices, theta0, theta1,
@@ -80,6 +82,29 @@ def plot_data(save_path="regression.png"):
         xlabel="Scaled mileage (z-score)",
         ylabel="Scaled price (z-score)",
     )
+
+    x_min, x_max = min(mileages), max(mileages)
+    mean_price = sum(prices) / len(prices)
+    ax_comparison.scatter(
+        mileages, prices, color=DATA_COLOR, alpha=0.8, edgecolor="white",
+        linewidth=0.6, s=60, label="Data points", zorder=3,
+    )
+    ax_comparison.plot(
+        [x_min, x_max],
+        [estimate_price(x_min, theta0, theta1),
+         estimate_price(x_max, theta0, theta1)],
+        color=LINE_COLOR, linewidth=2.5, label="Prediction line",
+    )
+    ax_comparison.axhline(
+        mean_price, color="#2ca02c", linewidth=2.5, linestyle="--",
+        label="Mean price line",
+    )
+    ax_comparison.set_title("Prediction vs mean price", fontsize=13,
+                            fontweight="bold")
+    ax_comparison.set_xlabel("Mileage (km)")
+    ax_comparison.set_ylabel("Price")
+    ax_comparison.legend(loc="best", frameon=True)
+    ax_comparison.grid(True, linestyle="--", alpha=0.4)
 
     fig.suptitle(f"Car price regression  (R² = {r2:.3f})",
                  fontsize=16, fontweight="bold")

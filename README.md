@@ -59,9 +59,9 @@ After training, run:
 python3 visualization.py
 ```
 
-This displays two graphs side by side: the original mileage and price values, and their z-score scaled values. Both graphs show the data points and regression line. The visualization also displays the model's R² score and saves the graph to `regression.png`.
+This displays the original data with its prediction line, the z-score-scaled data with its prediction line, and a third graph comparing the prediction line with a horizontal mean-price line. The visualization also displays the model's R² score and saves the graph to `regression.png`.
 
-![Original and z-score scaled car price regression graphs](regression.png)
+![Original, scaled, and prediction-versus-mean car price graphs](regression.png)
 
 ## Evaluate the model
 
@@ -89,5 +89,5 @@ These metrics are calculated on the same dataset used for training, so they desc
 | `train.py` | Trains the model and saves its parameters |
 | `model_parameters.json` | Saved `theta0` and `theta1` values |
 | `predict.py` | Predicts a price for mileage entered by the user |
-| `visualization.py` | Plots original and scaled data with the regression line |
+| `visualization.py` | Plots prediction-only, mean-only, and combined views of the data |
 | `evaluate.py` | Calculates MAE, RMSE, and R² |
